@@ -1,0 +1,29 @@
+﻿@model MusicRecommender.Models.Music
+
+<h1>Музикални препоръки 🎵</h1>
+
+<form method="post">
+    <label>Избери жанр:</label>
+
+    <select name="genre">
+        <option value="pop">Pop</option>
+        <option value="rock">Rock</option>
+        <option value="rap">Rap</option>
+    </select>
+
+    <button type="submit">Покажи препоръка</button>
+</form>
+
+@if (Model != null)
+{
+    <hr />
+
+    <h2>Препоръчана песен:</h2>
+
+    <p><b>@Model.Title</b> - @Model.Artist</p>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" width="200" />
+    }
+}
